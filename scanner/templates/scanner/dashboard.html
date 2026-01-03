@@ -1,0 +1,201 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MarketIntel | AI Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            color: #1e293b; 
+            background: linear-gradient(-45deg, #f0f9ff, #e0f2fe, #bae6fd, #dbeafe);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glass Panels */
+        .glass-panel {
+            background: rgba(255, 253, 245, 0.7); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(217, 119, 6, 0.15); 
+            box-shadow: 0 10px 40px -10px rgba(217, 119, 6, 0.1); 
+            transition: all 0.3s ease;
+        }
+        .glass-panel:hover {
+            border-color: rgba(217, 119, 6, 0.4);
+            background: rgba(255, 253, 245, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(217, 119, 6, 0.15);
+        }
+
+        /* Inputs & Buttons */
+        .glass-input { background: #ffffff; border: 1px solid #e2e8f0; color: #334155; transition: all 0.3s; }
+        .glass-input:focus { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1); }
+        .btn-magic { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); transition: all 0.3s ease; }
+        .btn-magic:hover { filter: brightness(1.1); transform: scale(1.02); box-shadow: 0 10px 20px -5px rgba(217, 119, 6, 0.4); }
+
+        /* Checkbox */
+        input[type="checkbox"] { accent-color: #d97706; transform: scale(1.2); cursor: pointer; }
+
+        /* --- PROFESSIONAL REPORT CSS (SHARED) --- */
+        .strategy-report { font-size: 0.95rem; line-height: 1.6; color: #475569; }
+        .section { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px dashed #e2e8f0; }
+        .section:last-child { border-bottom: none; padding-bottom: 0; }
+        
+        /* Headlines */
+        .headline {
+            font-size: 0.85rem; font-weight: 800; color: #0f172a;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        /* Highlights */
+        .highlight { color: #d97706; font-weight: 700; border-bottom: 2px solid #fcd34d; padding-bottom: 1px; }
+
+        /* Lists */
+        .comparison-list { list-style: none; padding: 0; }
+        .comparison-list li { position: relative; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+        .comparison-list li::before { content: "→"; color: #3b82f6; font-weight: bold; position: absolute; left: 0; }
+        
+        /* Verdict Box */
+        .verdict-box { background: #f8fafc; padding: 1rem; border-left: 3px solid #3b82f6; border-radius: 0.5rem; margin-top: 1rem; }
+    </style>
+</head>
+<body class="p-4 md:p-10 antialiased selection:bg-amber-100 selection:text-amber-900">
+
+    <nav class="glass-panel sticky top-4 rounded-2xl px-6 py-4 flex justify-between items-center z-50 mb-10 mx-auto max-w-7xl">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20 text-white">
+                <span class="text-xl">✨</span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-slate-800">MarketIntel</h1>
+                <p class="text-[10px] uppercase tracking-widest text-amber-600 font-bold">Live Intelligence Feed</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-emerald-200 shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-bold text-emerald-600 tracking-wide">SYSTEM ACTIVE</span>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pb-20">
+        
+        <div class="lg:col-span-4 space-y-6">
+            <div class="glass-panel rounded-3xl p-8 relative overflow-hidden">
+                <div class="absolute -top-20 -right-20 w-40 h-40 bg-orange-200/50 rounded-full blur-3xl pointer-events-none"></div>
+                <h2 class="text-xl font-bold text-slate-800 mb-2">New Target</h2>
+                <p class="text-sm text-slate-500 mb-6">Add a URL to begin automated tracking.</p>
+                <form action="{% url 'add_competitor' %}" method="POST" class="space-y-5">
+                    {% csrf_token %}
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase font-bold text-slate-400 tracking-wider ml-1">Company Name</label>
+                        <input type="text" name="name" class="glass-input w-full rounded-xl px-4 py-3 text-sm placeholder-slate-400 focus:outline-none" placeholder="e.g. Spotify">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase font-bold text-slate-400 tracking-wider ml-1">Website URL</label>
+                        <input type="url" name="url" class="glass-input w-full rounded-xl px-4 py-3 text-sm placeholder-slate-400 focus:outline-none" placeholder="https://...">
+                    </div>
+                    <button type="submit" class="btn-magic w-full text-white font-bold py-3.5 rounded-xl shadow-lg mt-2">+ Start Tracking</button>
+                </form>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 flex items-center justify-between group">
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Active Targets</p>
+                    <p class="text-4xl font-bold text-slate-800 group-hover:text-amber-600 transition">{{ competitors.count }}</p>
+                </div>
+                <div class="h-12 w-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xl group-hover:scale-110 transition">📈</div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8">
+            <form action="{% url 'compare_competitors' %}" method="POST" id="compareForm">
+                {% csrf_token %}
+                <div class="sticky top-24 z-30 mb-6 flex justify-between items-center bg-white/80 backdrop-blur-md p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <h3 class="font-bold text-slate-700 flex items-center gap-2"><span class="text-xl">📡</span> Competitor Feed</h3>
+                    <button type="submit" class="bg-slate-800 hover:bg-slate-900 text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg transition flex items-center gap-2">
+                        <span>⚔️ Compare Selected</span>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    {% for competitor in competitors %}
+                    <div class="glass-panel rounded-3xl p-0 overflow-hidden group relative transition hover:border-amber-400/50">
+                        <div class="absolute top-8 left-5 z-20 bg-white p-1 rounded shadow-sm border border-slate-200">
+                            <input type="checkbox" name="competitor_ids" value="{{ competitor.id }}" class="w-5 h-5 border-2 border-slate-300 rounded focus:ring-amber-500 text-amber-600">
+                        </div>
+
+                        <div class="pl-16 pr-8 py-6 border-b border-amber-900/5 flex justify-between items-start bg-white/40">
+                            <div>
+                                <div class="flex items-center gap-3 mb-1">
+                                    <h3 class="text-2xl font-bold text-slate-800 tracking-tight">{{ competitor.name }}</h3>
+                                    {% if latest_scans|get_item:competitor.id %}
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 shadow-sm animate-pulse"></span>
+                                    {% endif %}
+                                </div>
+                                <a href="{{ competitor.url }}" target="_blank" class="text-sm text-slate-500 hover:text-amber-600 hover:underline flex items-center gap-1 transition">
+                                    {{ competitor.url|truncatechars:50 }} ↗
+                                </a>
+                            </div>
+                            <a href="{% url 'trigger_scan' competitor.id %}" class="relative inline-flex items-center justify-center px-6 py-2 overflow-hidden font-medium text-white transition duration-300 ease-out border border-amber-200 rounded-lg shadow-sm group">
+                                <span class="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-amber-500 group-hover:translate-x-0 ease"></span>
+                                <span class="absolute flex items-center justify-center w-full h-full text-slate-600 transition-all duration-300 transform group-hover:translate-x-full ease bg-white">Scan Now</span>
+                                <span class="relative invisible">Scan Now</span>
+                            </a>
+                        </div>
+
+                        <div class="p-8 pl-16">
+                            {% if latest_scans|get_item:competitor.id %}
+                                {% with scan=latest_scans|get_item:competitor.id %}
+                                <div class="flex flex-wrap gap-3 mb-6">
+                                    <div class="px-3 py-1 rounded-md bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs font-bold uppercase tracking-wide">🧠 Gemini 1.5 Flash</div>
+                                    {% if scan.detected_price != "Not Found" %}
+                                    <div class="px-3 py-1 rounded-md bg-emerald-50 border border-emerald-100 text-emerald-600 text-xs font-bold uppercase tracking-wide flex items-center gap-2">🏷️ {{ scan.detected_price }}</div>
+                                    {% endif %}
+                                    <div class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-500 text-xs font-bold uppercase tracking-wide">⏱️ {{ scan.timestamp|timesince }} ago</div>
+                                </div>
+
+                                <div class="prose max-w-none report-container">
+                                    <div class="bg-white rounded-xl p-8 border border-slate-100 shadow-sm leading-relaxed">
+                                        {{ scan.ai_summary|safe }} 
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 flex justify-end">
+                                    <span class="text-[10px] font-mono text-slate-400">SCAN ID: {{ scan.id }}</span>
+                                </div>
+                                {% endwith %}
+                            {% else %}
+                                <div class="flex flex-col items-center justify-center py-10 opacity-50">
+                                    <div class="h-16 w-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mb-3"><span class="text-2xl">💤</span></div>
+                                    <p class="text-sm text-slate-500">Waiting for data...</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="glass-panel rounded-3xl p-12 text-center flex flex-col items-center justify-center border-dashed border-2 border-slate-300/50">
+                        <div class="text-6xl mb-4 grayscale opacity-50">🔭</div>
+                        <h3 class="text-xl font-bold text-slate-700 mb-2">No Competitors Tracked</h3>
+                        <p class="text-slate-500 max-w-sm">Use the form on the left to add your first competitor URL.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
