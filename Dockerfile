@@ -23,5 +23,6 @@ COPY . /app/
 # 7. Collect static files
 RUN python manage.py collectstatic --no-input
 
-# 8. Define the command to run your app (Migrate DB then Start Server)
-CMD ["sh", "-c", "python manage.py migrate && gunicorn core.wsgi:application --bind 0.0.0.0:$PORT"]
+# 8. Define the command to run your app
+# Added --timeout 120 to give Playwright enough time to launch on free servers
+CMD ["sh", "-c", "python manage.py migrate && gunicorn core.wsgi:application --bind 0.0.0.0:$PORT --timeout 120"]
